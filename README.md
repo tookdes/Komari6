@@ -1,131 +1,101 @@
-# Komari Monitor App
+# Komari6 — iOS 6 原生拟物化服务器监控客户端
 
-[![Release](https://img.shields.io/github/v/release/Fourgetu/komari-app?label=Release)](https://github.com/Fourgetu/komari-app/releases)
-![Flutter](https://img.shields.io/badge/Flutter-3-02569B?logo=flutter)
-![Android](https://img.shields.io/badge/Android-APK-3DDC84?logo=android&logoColor=white)
-![iOS](https://img.shields.io/badge/iOS-15.0%2B-000000?logo=apple)
+[![Release](https://img.shields.io/github/v/release/tookdes/Komari6?label=Release)](https://github.com/tookdes/Komari6/releases)
+![Language](https://img.shields.io/badge/Objective--C-ARC-orange)
+![Platform](https://img.shields.io/badge/iOS-6.0%2B%20(ARMv7)-blue?logo=apple)
+![TLS](https://img.shields.io/badge/OpenSSL%201.1.1w-TLS%201.3%20%2F%201.2-success)
+![Package](https://img.shields.io/badge/Format-DEB%20(%2FApplications)-lightgrey)
 
-基于 **Flutter 3** 开发的 [komari-monitor/komari](https://github.com/komari-monitor/komari) 原生跨平台服务器监控与运维客户端，支持 **Android** 与 **iOS 15.0+**。连上你自建的 Komari 面板，就能在手机上实时查看节点负载、三网延迟与流量，并管理整个集群。
+基于 [Fourgetu/komari-app](https://github.com/Fourgetu/komari-app)（对标 `v1.3.3` 与 `origin/ios` 全量特性）使用 **纯原生 Objective-C（ARC）+ CoreGraphics + Theos** 面向 **iOS 6.0+（ARMv7）** 设备完整重写的 [komari-monitor/komari](https://github.com/komari-monitor/komari) 拟物化监控与运维客户端。
 
-## 截图
+拒绝套壳与扁平大留白，全面采用 **Apple HIG + Apple 股市 / iStat 精密仪器风** 拟物界面，并内置静态 OpenSSL 1.1.1w 网络栈，让十余年前的 iPhone 4 / 4S / 5 在 2026 年依然能顺畅直连 Cloudflare / Let's Encrypt 现代 HTTPS 面板或放在桌面底座作为 24 小时常亮机柜副屏使用。
 
-### Android
+---
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/android/overview.webp" width="200" alt="Android 监控总览"></td>
-    <td align="center"><img src="docs/screenshots/android/server-cards.webp" width="200" alt="Android 服务器卡片"></td>
-    <td align="center"><img src="docs/screenshots/android/nodes.webp" width="200" alt="Android 节点列表"></td>
-    <td align="center"><img src="docs/screenshots/android/node-detail.webp" width="200" alt="Android 节点详情图表"></td>
-  </tr>
-  <tr>
-    <td align="center">监控总览 · 集群热力矩阵</td>
-    <td align="center">服务器卡片 · 三网延迟与丢包</td>
-    <td align="center">节点列表（紧凑模式）</td>
-    <td align="center">节点详情 · 负载图表</td>
-  </tr>
-</table>
+## 下载与安装（越狱 iOS 6.0+ / ARMv7）
 
-### iOS
+前往本仓库 [**Releases**](https://github.com/tookdes/Komari6/releases) 下载最新 `.deb` 安装包（已于 `iPhone 5 / iOS 6.1.4` 实机验证安装与运行）：
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/ios/widgets.webp" width="160" alt="iOS 桌面小组件"></td>
-    <td align="center"><img src="docs/screenshots/ios/overview.webp" width="160" alt="iOS 监控总览"></td>
-    <td align="center"><img src="docs/screenshots/ios/server-cards.webp" width="160" alt="iOS 服务器卡片"></td>
-    <td align="center"><img src="docs/screenshots/ios/node-detail.webp" width="160" alt="iOS 节点详情图表"></td>
-    <td align="center"><img src="docs/screenshots/ios/overview-dark.webp" width="160" alt="iOS 监控总览（深色）"></td>
-  </tr>
-  <tr>
-    <td align="center">桌面小组件（单节点 / 集群）</td>
-    <td align="center">监控总览</td>
-    <td align="center">服务器卡片 · 三网延迟与丢包</td>
-    <td align="center">节点详情 · 负载图表</td>
-    <td align="center">监控总览（深色）</td>
-  </tr>
-</table>
+```sh
+# 1. 从 macOS 传输安装包到 iOS 6 设备（注意旧版 OpenSSH 参数与 -O）
+scp -O -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa \
+  com.komari.monitor6_1.3.3_iphoneos-arm.deb root@<设备IP>:/tmp/komari6.deb
 
-## 下载安装
-
-前往 [Releases](https://github.com/Fourgetu/komari-app/releases) 下载对应平台安装包：
-
-- **Android**
-  - **`app-arm64-v8a-release.apk`**：推荐，适用于绝大多数现代安卓手机（约 20 MB）
-  - `app-armeabi-v7a-release.apk`：较老的 32 位 ARM 设备
-  - `app-x86_64-release.apk`：模拟器 / x86 平板
-  - `app-release.apk`：全架构通用包
-- **iOS（最低 iOS 15.0）**
-  - **`komari-ios-unsigned.ipa`**：未签名安装包，可通过 TrollStore、AltStore、SideStore、Sideloadly 或 Xcode 自签安装。TrollStore 安装可直接使用桌面小组件；其他方式需证书支持 App Group。
-
-> 首次打开后点击「**添加 Komari 站点**」，输入自建服务端地址即可使用。支持三种登录方式：访客免登、管理员账密（含 2FA TOTP）、`Bearer API Key`。
-
-## 主要功能
-
-### 监控总览
-- **问候语 + 6 张 KPI 卡**：资产总值 / 在线节点、三网丢包（`CT / CU / CM`）、平均 CPU、实时带宽、今日流量、稳定评分，每张卡都配有自绘微图（`CustomPainter`）。
-- **集群状态热力矩阵**：按实时 CPU / 吞吐给每台机器着色，离线节点标红，点击直达节点详情。
-- **到期提醒**：临近到期的服务器在顶部汇总，点击查看列表。
-
-### 服务器卡片与节点列表
-- **服务器卡片**：`CPU / 内存 / 磁盘 / 负载` 2×2 指标条（≥70% 标橙、≥88% 标红）；上下行实时速率；剩余流量分段条；逐行显示三网延迟与丢包；在线时长与到期天数。
-- **节点列表**：支持按地区筛选、按名称 / 地区 / 系统 / 标签搜索，按权重、CPU、内存、网速、流量、延迟、到期时间等排序；可在「详细卡片」与「紧凑列表」间切换。
-
-### 节点详情
-- 系统 / 资源 / 网络信息卡：今日流量、峰值速度、总流量与账期用量。
-- **负载图表**：CPU、内存 & Swap、磁盘、网络速率、连接数、进程数，时间范围支持实时 / 1 小时 / 4 小时 / 1 天 / 7 天。
-- **Ping 多线路图**：支持削峰平滑、断点连线、按线路显示 / 隐藏，并给出 Min / Avg / P99 / Max 统计。
-
-### 管理员运维中心（登录管理员后可用）
-- 节点增删改，一键复制 Linux Agent 安装命令。
-- 流量账期配置、手动校准与周期重置（Komari v1.6+）。
-- Ping 探测任务管理（ICMP / TCP / HTTP）。
-- 批量远程命令执行（敏感操作需二次 2FA 验证）与输出历史。
-- 离线通知开关 / 宽限期、审计日志检索、活跃会话管理。
-
-### 系统集成
-- **桌面小组件**：Android AppWidget 与 iOS WidgetKit，提供「集群总览」和「单节点状态」两种，点击可通过 `komari://` 链接直达对应页面。iOS 长按小组件可分别选择要显示的节点。
-- **后台巡检告警**：Android 基于 `WorkManager`，iOS 基于 `BGAppRefreshTask`，配合本地通知推送离线 / 恢复上线、高 CPU、流量超阈值和临近到期提醒（内置去重冷却），并同步刷新小组件。
-- **多站点与安全存储**：可添加任意多个站点并快速切换；API Key 与 `session_token` 存放在 Android Keystore / iOS Keychain 中；冷启动先显示本地快照，再增量同步。
-- **皮肤**：内置 6 套皮肤，均含浅 / 深色；可根据服务端 `/api/public` 的 `theme` 字段自动匹配。
-
-> 直接对接 Komari 后端标准 API（`/api/rpc2` JSON-RPC 2.0，并兼容 `/api/*` REST），服务端切换任意网页主题都不影响 App 使用。
-
-## 分支说明
-
-| 分支 | 用途 |
-| --- | --- |
-| `main` | 公共基线与文档 |
-| [`android`](https://github.com/Fourgetu/komari-app/tree/android) | Android 版源码，发布标签 `vX.Y.Z-android` |
-| [`ios`](https://github.com/Fourgetu/komari-app/tree/ios) | iOS 版源码（含 WidgetKit 小组件），发布标签 `vX.Y.Z-ios` |
-
-两个平台的 UI 在各自分支上独立迭代，不交叉合并。需要某个版本的精确构建源码时，请使用对应平台的标签。
-
-## 本地开发与构建
-
-```bash
-# 先切到目标平台分支
-git checkout android   # 或 ios
-
-flutter pub get
-flutter analyze
-flutter test
-
-# Android APK
-flutter build apk --release
-# 按 ABI 分包减小体积：
-flutter build apk --release --split-per-abi
-
-# iOS（最低 iOS 15.0，需 macOS + Xcode）
-flutter build ios --release --no-codesign
-# 真机签名打包：用 Xcode 打开 ios/Runner.xcworkspace，配置 Team 后 Archive
+# 2. SSH 登录并安装，以 mobile 用户刷新主屏图标缓存
+ssh -oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa root@<设备IP> \
+  "dpkg -i /tmp/komari6.deb && rm -f /tmp/komari6.deb && su mobile -c /usr/bin/uicache"
 ```
 
-## 自动构建（GitHub Actions）
+> 首次打开后可在「总览」或「设置」添加自建 Komari 站点，支持 **访客免登**、**管理员账密（含 2FA 两步验证）** 与 **`Bearer API Key`**，并支持跳过自签 HTTPS 证书校验（适合 Homelab 内网面板）。
 
-- [`build-android.yml`](.github/workflows/build-android.yml)：推送到 `android` 分支或向其提 PR 时，运行 `flutter analyze` / `flutter test`，并产出全架构与按 ABI 分包的 APK。
-- [`build-ios.yml`](.github/workflows/build-ios.yml)：推送到 `ios` 分支或向其提 PR 时，构建未签名的 `komari-ios-unsigned.ipa`。
-- 两个工作流都支持在 Actions 页面手动触发（`workflow_dispatch`）。
+---
+
+## 核心特性与 iOS 6 专项适配
+
+### 1. 现代 HTTPS / WebSocket 原生通信引擎
+- **绕过 iOS 6 过时 `SecureTransport`**：静态链接 `ARMv7` OpenSSL 1.1.1w（`Vendor/openssl`）并内置 Mozilla `cacert.pem`，原生支持 **TLS 1.3 / TLS 1.2**、**SNI**、现代 AEAD 套件、HTTP/1.1 Keep-Alive 连接池、`chunked` + `gzip` 解压与 **RFC 6455 WebSocket**。
+- **双协议与离线容错**：兼容 `POST /api/rpc2`（JSON-RPC 2.0）、`/api/*` REST 自动降级与 `GET /api/rpc2` 实时推送；遇到 `429` 自动按 `Retry-After` 退避；冷启动秒开本地快照缓存，退后台自动暂停实时流。
+- **双重安全凭据存储**：`KMVault` 优先写入系统 Keychain，针对部分老旧越狱环境钥匙串权限异常（如 `-25300`），自动回退到 `0600` 权限沙盒私有文件。
+
+### 2. 原生 iOS 6 拟物化视觉体验
+- **三套纹理化皮肤**：内置 **经典拉丝银蓝**、**翡翠机房亚麻** 与 **深邃机架（底座暗色）**，全界面遵循 iOS 6 压花浮雕面板、内凹液晶槽、Aqua 玻璃进度条、原生 `79×27` 开关与水滴下拉 `UIRefreshControl`。
+- **30+ 地区矢量高光小国旗**：由于 iOS 6 尚未内置现代多国国旗 Emoji（`HK` / `SG` / `TW` 等会显示为方框），改用 CoreGraphics 绘制带高光玻璃层与金属边框的 `20×14pt` 拟物国旗徽章，长尾地区自动回退为金属代码铭牌。
+- **原生应用图标与 4 寸全屏启动图**：使用 iOS 6 官方 `118×120` 遮罩/高光/阴影合成全套 `Icon*.png`，并完整提供 `Default.png`、`Default@2x.png` 与 iPhone 5 专用 `Default-568h@2x.png`（`640×1136`）。
+
+### 3. 全量监控与管理员运维功能
+- **监控总览**：`2×3` 自绘微缩仪表盘（访客「在线节点」/ 管理员「资产月支出」+ 多币种汇率折算、三网丢包液柱、6 段 CPU EQ、双通道实时带宽示波器、今日流量、稳定度 `SSS..C` 等级章）+ **12 列可交互机柜 3D LED 矩阵** + 临期主机列表与稳定度排行榜。
+- **节点列表**：原生 `UISearchBar` 搜索、8 维度排序菜单、横向国旗地区/离线胶囊筛选、全功能 Aqua 卡片（14 灯珠吞吐指示、22 格流量管、三网延迟与今日峰值弹窗）与紧凑机架单行视图。
+- **节点详情 & 股市风触控图表**：3 联环形仪表盘、离线 CPU 算力评级（`S..D` + PassMark 跳转）、商家/ASN/多源 IPGeo 归属识别；经典 iOS 6 Stocks.app 风格触控十字游标图表，支持 **实时（4s 自动轮询）/ 1h / 4h / 1d / 7d**、6 组负载趋势图及多线 Ping 曲线（MAD 削峰平滑 / 断点连线 / `Min / Avg / P99 / Max` 统计）。
+- **管理员运维中心（6 大工具）**：节点增删改 + 离线 Agent 安装脚本二维码（纯 C `qrcodegen`）、**Komari v1.6+ 流量账期配置/手动校准/重置**、Ping 探测任务管理、批量远程命令（自动捕获并弹窗校验 2FA 动态码）、离线通知开关与宽限期、审计日志筛选与活跃会话踢除。
+- **桌面底座常亮与本地告警**：支持 **桌面底座常亮监控模式（`idleTimerDisabled`）**、前台顶部预警横幅、后台及节点到期日 `UILocalNotification` 本地提醒。
+
+---
+
+## 目录说明
+
+```text
+Komari6/
+├── Makefile                  # Theos 编译配置 (iphone:clang:10.3:6.0, armv7, ARC)
+├── control                   # DEB 包信息 (Package: com.komari.monitor6)
+├── PLAN-iOS6.md              # iOS 6 移植架构与分阶段规划文档
+├── Tools/
+│   ├── generate_ios6_assets.py   # 应用图标 / 启动图 / TabBar 模板图标生成脚本
+│   └── ios6_icon_kit/            # iOS 6 官方 118x120 Mask / Overlay / Shadow 套件
+├── Vendor/
+│   ├── openssl/              # armv7 min-ios 6.0 静态 libssl.a / libcrypto.a 与头文件
+│   └── qrcodegen/            # 纯 C ISO 18004 二维码编码器
+├── Resources/                # Info.plist, cacert.pem, Icon*.png, Default*.png, tab_*.png
+└── Sources/
+    ├── App/                  # 入口、AppDelegate、KMTheme 拟物视觉引擎
+    ├── Core/                 # KMCompat, OpenSSL TLS/WS 传输, RPC2/REST, Vault, Cache, Ping/CPU/Geo 服务
+    ├── Models/               # ServerProfile, AppSettings, KomariModels, ClusterStore
+    └── UI/                   # Overview, Nodes, NodeDetail, Sites, Admin, Settings, Common
+```
+
+*(注：Fork 仓库中同时保留了上游 Flutter 源码目录 `lib/`、`ios/`、`android/` 作为业务与接口对照基线；`Makefile` 仅编译打包原生 `Sources/`、`Vendor/` 与 `Resources/`。)*
+
+---
+
+## 本地从源码构建（macOS + Theos）
+
+需要 Theos 环境与 `iPhoneOS10.3.sdk`（位于 `$THEOS/sdks/iPhoneOS10.3.sdk`）：
+
+```sh
+export THEOS="/Volumes/Optane/theos"
+export PATH="$THEOS/bin:$PATH"
+export COPYFILE_DISABLE=1
+
+# 清理可能产生的 AppleDouble 文件并打包正式 Release .deb
+find . -name '._*' -delete
+make clean && make package FINALPACKAGE=1
+```
+
+构建产物位于 `./packages/com.komari.monitor6_1.3.3_iphoneos-arm.deb`，可通过 `file`、`xcrun vtool -show-build`、`otool -L` 与 `ar t` 验证 `arm_v7`、`LC_VERSION_MIN_IPHONEOS 6.0` 及目录结构（`/Applications/Komari6.app/`）。
+
+---
 
 ## 致谢
 
-komari-app 是 [komari-monitor/komari](https://github.com/komari-monitor/komari) 的第三方客户端，感谢 Komari 的作者与所有贡献者，也感谢 [Linux.do](https://linux.do) 社区。
+- 感谢后端服务端项目：[komari-monitor/komari](https://github.com/komari-monitor/komari)
+- 感谢上游跨平台客户端基线：[Fourgetu/komari-app](https://github.com/Fourgetu/komari-app)
+- 感谢二维码轻量编码库作者 [nayuki/QR-Code-generator](https://github.com/nayuki/QR-Code-generator) 与开源社区的支持。
