@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Theos / iOS 6 build artifacts & macOS AppleDouble
+.theos/
+packages/
+._*
